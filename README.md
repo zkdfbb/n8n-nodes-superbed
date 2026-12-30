@@ -18,4 +18,4 @@ Programmatic implementation is necessary to read workflow binary data, construct
 
 Use Node 26.13.1. Run `npm ci --ignore-scripts --legacy-peer-deps`, `npm run lint`, `npm run build` and `npm test`. Use `npm run dev` for local n8n integration tests. A public release and n8n verification require separate publishing and review.
 
-The CI workflow checks the stable n8n 2.50.21 workflow API. The release workflow stages a provenance-attested npm release using trusted publishing; it does not use a permanent npm token or publish automatically.
+The CI workflow checks the stable n8n 2.50.21 workflow API. The release workflow publishes a provenance-attested npm release using trusted publishing. It runs only when manually started on main and does not use a permanent npm token.

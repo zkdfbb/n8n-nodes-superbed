@@ -1,11 +1,12 @@
-name: Stage npm release
+name: Publish npm release
 on:
   workflow_dispatch:
 permissions:
   contents: read
   id-token: write
 jobs:
-  stage:
+  publish:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -19,6 +20,5 @@ jobs:
       - run: npm run lint
       - run: npm run build
       - run: npm test
-      # Trusted publishing; no long-lived npm token. Maintainer must
-      # approve the staged release using npm's two-factor verification.
-      - run: npm stage publish --provenance --access public
+      # Trusted publishing uses short-lived GitHub OIDC identity.
+      - run: npm publish --provenance --access public
