@@ -20,5 +20,5 @@ jobs:
       - run: npm run lint
       - run: npm run build
       - run: npm test
-      # Trusted publishing uses short-lived GitHub OIDC identity.
-      - run: npm publish --provenance --access public
+      # The official n8n release CLI runs the prerelease guard and enables provenance in GitHub Actions.
+      - run: npm run release
