@@ -1,0 +1,24 @@
+name: Stage npm release
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '26.13.1'
+          registry-url: 'https://registry.npmjs.org'
+          package-manager-cache: false
+      - run: npm install -g npm@12.2.3 --ignore-scripts
+      - run: npm ci --ignore-scripts --legacy-peer-deps
+      - run: npm run lint
+      - run: npm run build
+      - run: npm test
+      # Trusted publishing; no long-lived npm token. Maintainer must
+      # approve the staged release using npm's two-factor verification.
+      - run: npm stage publish --provenance --access public
